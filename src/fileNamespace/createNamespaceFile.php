@@ -111,23 +111,23 @@ class createNamespaceFile
 
                 case strtolower('isCompare'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isCompare  = (bool) $option->value;
+                    $this->isCompare  = $option->toBool();
                     $isOptionConsumed = true;
                     break;
                 case strtolower('isForce'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isForce    = (bool) $option->value;
+                    $this->isForce    = $option->toBool();
                     $isOptionConsumed = true;
                     break;
 
                 case strtolower('isLogOnly'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isLogOnly  = (bool) $option->value;
+                    $this->isLogOnly  = $option->toBool();
                     $isOptionConsumed = true;
                     break;
                 case strtolower('isLogDev'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isLogDev   = (bool) $option->value;
+                    $this->isLogDev   = $option->toBool();
                     $isOptionConsumed = true;
                     break;
 

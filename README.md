@@ -55,13 +55,48 @@ task:buildExtension
    // /isNoRecursion=true
 /buildDir="../../RSGallery2_J4_Dev/.packages"
 /name=com_rsgallery2
-/extension=Lang4Dev
 ```
 
 The first line defines the task, the following lines the options.  
 A optional options file \*.opt has the same format and can be added 
 
 The task refers to a php file appling the options and executing the task
+
+### Build files in projects: folder .buildPHP
+
+The build tasks of a project are kept in the folder `.buildPHP` of that project, for example in
+`RSGallery2_J4_Dev`, `JoomGallery_fith_dev` or `mod_jx_std_icons`.
+The `build.bat` there calls `buildExtensionCmd.php` with the task file `build.tsk`.
+
+Example: `RSGallery2_J4_Dev/.buildPHP/build.tsk` (without the commented lines)
+
+```
+task:buildExtension
+/type=component
+/srcRoot="../../RSGallery2_J4/src"
+/buildDir="../../RSGallery2_J4_Dev/.packages"
+/name=com_rsgallery2
+/mani:isUpdateActCopyrightYear=true
+```
+
+* `/type`: component, module, plugin or package
+* `/srcRoot`: folder with the source of the extension. The path is relative to `buildExtension/src`
+* `/buildDir`: folder for the resulting zip file
+* `/name`: name of the extension, used for the manifest file and the zip file
+* `/mani:isUpdateActCopyrightYear=true`: sets the actual year in the copyright of the manifest file
+
+The version in the manifest file is changed by the option of `build.bat`. It selects a file in `src/options_version_tsk`
+
+| Option     | Options file      | Example: 5.3.2.7 becomes |
+|------------|-------------------|--------------------------|
+| -d develop | build_develop.opt | 5.3.2.7 (no change)      |
+| -s step    | build_step.opt    | 5.3.2.8                  |
+| -f fix     | build_fix.opt     | 5.3.3                    |
+| -r release | build_release.opt | 5.4.0                    |
+| -m major   | build_major.opt   | 6.0.0                    |
+
+Attention: The build changes the manifest file in the source folder. The creation date is updated on each build
+if `/isDoNotUpdateCreationDate=true` is not set
 
 ### Options file
 

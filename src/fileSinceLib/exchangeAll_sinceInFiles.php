@@ -76,19 +76,19 @@ class exchangeAll_sinceInFiles extends baseExecuteTasks implements executeTasksI
 
                 case strtolower('isForceOverwrite'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isForceOverwrite = (bool) $option->value;
+                    $this->isForceOverwrite = $option->toBool();
                     $isOptionConsumed       = true;
                     break;
 
                 case strtolower('isForceVersion'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isForceVersion = (bool) $option->value;
+                    $this->isForceVersion = $option->toBool();
                     $isOptionConsumed     = true;
                     break;
 
                 case strtolower('isLogOnly'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isLogOnly  = (bool) $option->value;
+                    $this->isLogOnly  = $option->toBool();
                     $isOptionConsumed = true;
                     break;
 

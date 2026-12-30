@@ -61,7 +61,7 @@ class codeScanner_logIndent extends baseExecuteTasks implements executeTasksInte
 
                 case strtolower('isDummy'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isDummy    = (bool) $option->value;
+                    $this->isDummy    = $option->toBool();
                     $isOptionConsumed = true;
                     break;
 

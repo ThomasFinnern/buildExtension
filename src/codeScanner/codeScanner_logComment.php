@@ -59,7 +59,7 @@ class codeScanner_logComment extends baseExecuteTasks implements executeTasksInt
 
                 case strtolower('isDummy'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isDummy    = (bool) $option->value;
+                    $this->isDummy    = $option->toBool();
                     $isOptionConsumed = true;
                     break;
 

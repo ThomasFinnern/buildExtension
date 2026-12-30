@@ -85,7 +85,7 @@ class fileHeaderByFileData // extends fileHeaderData
     /*--------------------------------------------------------------------
     construction
     --------------------------------------------------------------------*/
-    private string $isUpdateActCopyrightDate;
+    private bool $isUpdateActCopyrightDate;
 
     public function __construct($srcFile = "")
     {
@@ -182,88 +182,88 @@ class fileHeaderByFileData // extends fileHeaderData
 
                 case strtolower('isUpdateActCopyrightDate'):
                     print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                    $this->isUpdateActCopyrightDate = $option->value;
+                    $this->isUpdateActCopyrightDate = $option->toBool();
                     $isOptionConsumed               = true;
                     break;
 
                 case strtolower('isForceStdPackage'):
-                    $this->isForceStdPackage = $option->value;
+                    $this->isForceStdPackage = $option->toBool();
                     $isOptionConsumed        = true;
                     break;
 
                 case strtolower('isForceStdSubpackage'):
-                    $this->isForceStdSubpackage = $option->value;
+                    $this->isForceStdSubpackage = $option->toBool();
                     $isOptionConsumed           = true;
                     break;
 
                 case strtolower('isForceStdActCopyrightDate'):
-                    $this->isForceStdActCopyrightDate = $option->value;
+                    $this->isForceStdActCopyrightDate = $option->toBool();
                     $isOptionConsumed                 = true;
                     break;
 
                 case strtolower('isForceStdSinceCopyrightDate'):
-                    $this->isForceStdSinceCopyrightDate = $option->value;
+                    $this->isForceStdSinceCopyrightDate = $option->toBool();
                     $isOptionConsumed                   = true;
                     break;
 
                 case strtolower('isForceSinceCopyrightToToday'):
-                    $this->isForceSinceCopyrightToToday = $option->value;
+                    $this->isForceSinceCopyrightToToday = $option->toBool();
                     $isOptionConsumed                   = true;
                     break;
 
                 case strtolower('isForceStdLicense'):
-                    $this->isForceStdLicense = $option->value;
+                    $this->isForceStdLicense = $option->toBool();
                     $isOptionConsumed        = true;
                     break;
 
                 case strtolower('isForceStdAuthor'):
-                    $this->isForceStdAuthor = $option->value;
+                    $this->isForceStdAuthor = $option->toBool();
                     $isOptionConsumed       = true;
                     break;
 
                 case strtolower('isForceStdPostCopyrightAuthor'):
-                    $this->isForceStdPostCopyrightAuthor = $option->value;
+                    $this->isForceStdPostCopyrightAuthor = $option->toBool();
                     $isOptionConsumed       = true;
                     break;
 
 
                 case strtolower('isForcePackage'):
-                    $this->isForcePackage = $option->value;
+                    $this->isForcePackage = $option->toBool();
                     $isOptionConsumed     = true;
                     break;
 
                 case strtolower('isForceSubpackage'):
-                    $this->isForceSubpackage = $option->value;
+                    $this->isForceSubpackage = $option->toBool();
                     $isOptionConsumed        = true;
                     break;
 
                 case strtolower('isForceActCopyrightDate'):
-                    $this->isForceActCopyrightDate = $option->value;
+                    $this->isForceActCopyrightDate = $option->toBool();
                     $isOptionConsumed              = true;
                     break;
 
                 case strtolower('isForceSinceCopyrightDate'):
-                    $this->isForceSinceCopyrightDate = $option->value;
+                    $this->isForceSinceCopyrightDate = $option->toBool();
                     $isOptionConsumed                = true;
                     break;
 
                 case strtolower('isForceActCopyrightDateToToday'):
-                    $this->isForceActCopyrightDateToToday = $option->value;
+                    $this->isForceActCopyrightDateToToday = $option->toBool();
                     $isOptionConsumed                     = true;
                     break;
 
                 case strtolower('isForceLicense'):
-                    $this->isForceLicense = $option->value;
+                    $this->isForceLicense = $option->toBool();
                     $isOptionConsumed     = true;
                     break;
 
                 case strtolower('isForceAuthor'):
-                    $this->isForceAuthor = $option->value;
+                    $this->isForceAuthor = $option->toBool();
                     $isOptionConsumed    = true;
                     break;
 
                 case strtolower('isForcePostCopyrightAuthor'):
-                    $this->isForcePostCopyrightAuthor = $option->value;
+                    $this->isForcePostCopyrightAuthor = $option->toBool();
                     $isOptionConsumed    = true;
                     break;
 

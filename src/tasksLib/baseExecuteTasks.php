@@ -194,19 +194,11 @@ class baseExecuteTasks
      * Use instead of bool($optionValue)
      * @param   mixed  $optionValue
      *
-     * @return bool option value set to true on empty string otherwise boolval() operation result
+     * @return bool true on empty string, false on 'false' or '0' (see option::toBool)
      */
     public function trueOnEmptyString(mixed $optionValue): bool
     {
-        // Standard
-        $bValue = boolval ($optionValue);
-
-        // not null but not set => true
-        if (isset($optionValue) && $optionValue == '') {
-            $bValue = true;
-        }
-
-        return $bValue;
+        return (new option('', (string) $optionValue))->toBool();
     }
 
 } // class

@@ -316,7 +316,7 @@ class manifestFile extends baseExecuteTasks implements executeTasksInterface
 
                     case strtolower('isUpdateCreationDate'):
                         print ('     option ' . $name . ': "' . $option->value . '"' . PHP_EOL);
-                        $this->isUpdateCreationDate = $option->value;
+                        $this->isUpdateCreationDate = $option->toBool();
                         $isOptionConsumed           = true;
                         break;
 
@@ -329,7 +329,7 @@ class manifestFile extends baseExecuteTasks implements executeTasksInterface
 
                     case strtolower('isUpdateActCopyrightYear'):
                         print ('     option ' . $name . ': "' . $option->value . '"' . PHP_EOL);
-                        $this->isUpdateActCopyrightYear = $option->value;
+                        $this->isUpdateActCopyrightYear = $option->toBool();
                         $isOptionConsumed               = true;
                         break;
 

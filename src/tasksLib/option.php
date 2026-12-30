@@ -101,6 +101,20 @@ class option
         return $this;
     }
 
+    /**
+     * Value of a flag option
+     * '/isFlag', '/isFlag=true', '/isFlag=1' => true, '/isFlag=false', '/isFlag=0' => false
+     * A flag without value is true, as it is set in the task file. A trailing ';' is ignored
+     *
+     * @return bool
+     */
+    public function toBool(): bool
+    {
+        $value = strtolower(trim($this->value, " \t;"));
+
+        return !in_array($value, ['false', '0'], true);
+    }
+
     public function clear(): void
     {
         $this->name      = '';

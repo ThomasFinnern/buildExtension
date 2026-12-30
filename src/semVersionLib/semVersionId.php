@@ -365,79 +365,79 @@ class semVersionId
 
             case strtolower('isincreasemajor'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isIncreaseMajor = true;
+                $this->isIncreaseMajor = $option->toBool();
                 $isVersionOption       = true;
                 break;
 
             case strtolower('isincreaseminor'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isIncreaseMinor = true;
+                $this->isIncreaseMinor = $option->toBool();
                 $isVersionOption       = true;
                 break;
 
             case strtolower('isincreasepatch'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isIncreasePatch = true;
+                $this->isIncreasePatch = $option->toBool();
                 $isVersionOption       = true;
                 break;
 
             case strtolower('isincreasebuild'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isIncreaseBuild = true;
+                $this->isIncreaseBuild = $option->toBool();
                 $isVersionOption       = true;
                 break;
 
             case strtolower('isbuildmain'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isBuildMain = $option->value;
+                $this->isBuildMain = $option->toBool();
                 $isVersionOption   = true;
                 break;
 
             case strtolower('isbuildrelease'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isBuildRelease = $option->value;
+                $this->isBuildRelease = $option->toBool();
                 $isVersionOption      = true;
                 break;
 
             case strtolower('isbuildfix'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isBuildFix = $option->value;
+                $this->isBuildFix = $option->toBool();
                 $isVersionOption  = true;
                 break;
 
             case strtolower('isIncreasePreID'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isIncreasePreID = $option->value;
+                $this->isIncreasePreID = $option->toBool();
                 $isVersionOption       = true;
                 break;
 
             case strtolower('isIncreasePreNumber'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isIncreasePreNumber = $option->value;
+                $this->isIncreasePreNumber = $option->toBool();
                 $isVersionOption           = true;
                 break;
 
             case strtolower('isForcePreID'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isForcePreID = $option->value;
+                $this->isForcePreID = $option->toBool();
                 $isVersionOption    = true;
                 break;
 
             case strtolower('isForcePreNumber'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isForcePreNumber = $option->value;
+                $this->isForcePreNumber = $option->toBool();
                 $isVersionOption        = true;
                 break;
 
             case strtolower('isRemovePreID'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isRemovePreID = $option->value;
+                $this->isRemovePreID = $option->toBool();
                 $isVersionOption     = true;
                 break;
 
             case strtolower('isBeautify'):
                 print ('     option ' . $option->name . ': "' . $option->value . '"' . PHP_EOL);
-                $this->isBeautify = true;
+                $this->isBeautify = $option->toBool();
                 $isVersionOption  = true;
                 break;
 

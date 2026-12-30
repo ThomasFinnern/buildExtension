@@ -105,6 +105,13 @@ $tasksLine = "";
 //$optionFiles [] = '..\options_version_tsk\build_release.opt';
 //$optionFiles [] = '..\options_version_tsk\build_major.opt
 
+// tasks given on the command line replace the debug settings above
+if (isset($options['t']) || isset($options['f']))
+{
+    $tasksLine = '';
+    $taskFile  = '';
+}
+
 foreach ($options as $idx => $option)
 {
     print ("idx: " . $idx . PHP_EOL);

@@ -55,7 +55,7 @@ $tasksLine = "";
 
 //$optionFile = '';
 //$optionFile = 'xTestOptionFile.opt';
-$optionFiles [] = 'xTestOptionFile.opt';
+//$optionFiles [] = 'xTestOptionFile.opt';
 
 foreach ($options as $idx => $option)
 {

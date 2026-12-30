@@ -282,9 +282,9 @@ class tasks
 
     public function assignTasks(tasks $tasks): tasks
     {
-        foreach ($tasks as $task)
+        foreach ($tasks->tasks as $task)
         {
-            $this->tasks[] = $tasks;
+            $this->tasks[] = $task;
         }
 
         return $this;

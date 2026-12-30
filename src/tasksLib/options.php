@@ -214,6 +214,13 @@ class options
 
                 // first find '=' then check for '"' .
                 $idxEqual = strpos($optionsString, "=");
+                $idxSpace = strpos($optionsString, " ");
+
+                // '=' behind a space belongs to a later option: this one is a flag without value
+                if ($idxSpace !== false && $idxEqual > $idxSpace)
+                {
+                    $idxEqual = false;
+                }
 
                 # '=' value found ?
                 if ($idxEqual)

@@ -52,6 +52,7 @@ $tasksLine = ' task:codeScanner_logIdent' //    . ' /srcRoot="."'
 
 //$tasksLine = "";
 
+$tasksFile = '';
 //$taskFile="./build_Develop.tsk";
 //$taskFile="./build_release.tsk";
 // $taskFile = "";
@@ -63,6 +64,14 @@ $tasksLine = ' task:codeScanner_logIdent' //    . ' /srcRoot="."'
 //$optionFile = 'xTestOptionFile.opt';
 //$optionFiles [] = '..\options_version_tsk\build_release.opt';
 //$optionFiles [] = '..\options_version_tsk\build_major.opt
+
+// tasks given by command line replace the debug settings above
+if (isset($options['t']) || isset($options['f']) || isset($options['c']))
+{
+    $tasksLine      = '';
+    $tasksFile      = '';
+    $collectedTasks = new tasks();
+}
 
 foreach ($options as $idx => $option)
 {
@@ -80,7 +89,7 @@ foreach ($options as $idx => $option)
             break;
 
         case 'f':
-            $taskFile = $option;
+            $tasksFile = $option;
             break;
 
         // separate list of task files
@@ -135,25 +144,45 @@ $tasks        = new tasks();
 
 //--- extract tasks from string or file ---------------------------------
 
+// Each source which is set adds its tasks
+
 if (!empty ($tasksFile))
 {
-    print ("taskFile found: " . $tasksFile . PHP_EOL);
-    $tasks = $tasks->extractTasksFromFile($tasksFile);
+    print ("Tasks from file: " . $tasksFile . PHP_EOL);
+    $tasks->extractTasksFromFile($tasksFile);
 }
-else
+
+if ($collectedTasks->count() > 0)
 {
-    if ($collectedTasks->count() > 0)
+    print ("Tasks collected: " . $collectedTasks->count() . PHP_EOL);
+    $tasks->assignTasks($collectedTasks);
+}
+
+if (!empty ($tasksLine))
+{
+    print ("Tasks from line: " . $tasksLine . PHP_EOL);
+    $tasks->extractTasksFromString($tasksLine);
+}
+
+// no source delivered a task
+if ($tasks->count() == 0)
+{
+    print ("!!! Error: no task defined by task file (-f), collected files (-c) or task line (-t) !!!" . PHP_EOL);
+    $hasError = 1;
+}
+
+//--- extract options from file(s) ------------------
+
+if (!empty($optionFiles) && $tasks->count() > 0)
+{
+    print ("Loading option files: (" . count($optionFiles) . ')' . PHP_EOL);
+
+    // options are added to the first task
+    $task = $tasks->tasks[0];
+
+    foreach ($optionFiles as $optionFile)
     {
-        $tasks->assignTasks($collectedTasks);
-    }
-    else
-    {
-        print ("taskFile empty, TaskLine: " . $tasksLine . PHP_EOL);
-        $testTasks = $tasks->extractTasksFromString($tasksLine);
-        if (!empty ($hasError))
-        {
-            print ("!!! Error on function extractTasksFromString:" . $hasError . ' path: ' . $basePath . PHP_EOL);
-        }
+        $task->extractOptionsFromFile($optionFile);
     }
 }
 

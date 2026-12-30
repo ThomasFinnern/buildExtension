@@ -4,7 +4,7 @@ namespace Finnern\BuildExtension\src\codeByCaller\fileManifestLib;
 
 /**
  * --- Joomgallery ----------------------
- * container for inner copyright line like "(c) 2005-2024 RSGallery2 Team"
+ * container for inner copyright line like "@copyright  2008 - 2025  JoomGallery::ProjectTeam"
  * used in
  * manifest file:
  *    <copyright>2008 - 2025  JoomGallery::ProjectTeam</copyright>
@@ -13,8 +13,7 @@ namespace Finnern\BuildExtension\src\codeByCaller\fileManifestLib;
  */
 class copyrightText_JG extends copyrightTextBase implements copyrightTextInterface
 {
-
-    //**   @copyright  2008 - 2025  JoomGallery::ProjectTeam                                  **
+    //  @copyright  2008 - 2025  JoomGallery::ProjectTeam
 
     // const COPYRIGHT_PRE_MANIFEST_FILE = "(c)";
     const COPYRIGHT_PRE_PHP_FILE = "@copyright  ";
@@ -61,6 +60,58 @@ class copyrightText_JG extends copyrightTextBase implements copyrightTextInterfa
 
         $this->copyrightPrePhp = self::COPYRIGHT_PRE_PHP_FILE;
         //$this->copyrightPreManifest = self::COPYRIGHT_PRE_MANIFEST_FILE;
+    }
+
+    public function scan4CopyrightInLine(string $line): array
+    {
+        // ToDo: try, catch
+
+        // fall back, preset result
+
+        $this->init();
+
+        //  **   @copyright  2008 - 2025  JoomGallery::ProjectTeam
+        $idx = stripos($line, '@copyright');
+        if ($idx !== false)
+        {
+            //$valuePart = trim(substr($line, $idx));
+            // preg_match_all('/\d+/', $valuePart, $matches);
+            preg_match_all('/\d+/', $line, $matches);
+
+            $finds = $matches [0];
+            if (count($finds) > 1)
+            {
+                $this->sinceCopyrightDate = $finds[0];
+                $this->actCopyrightDate   = $finds[1];
+
+                // author from line is last part
+                $pieces = explode($this->actCopyrightDate, $line);
+
+                // New keep default post author
+                // Old extract and use again. See following lines
+                //$count = count($pieces);
+                //if ($count > 0) {
+                //
+                //    $outer = trim($pieces[$count-1]);
+                //    $postCopyrightAuthor = trim(substr($outer, 0, strrpos($outer, ' ')));
+                //
+                //    // if found
+                //    if ($postCopyrightAuthor != '')
+                //    {
+                //        $this->postCopyrightAuthor = $postCopyrightAuthor;
+                //    }
+                //}
+
+            }
+        }
+        else
+        {
+            print ('!!! Unexpected copyright line: "' . $line . '" !!!');
+            throw new \Exception('!!! Unexpected copyright line: "' . $line . '" !!!');
+        }
+
+        return [$this->sinceCopyrightDate, $this->actCopyrightDate];
+        // return [$this->actCopyrightDate, $this->sinceCopyrightDate];
     }
 
 

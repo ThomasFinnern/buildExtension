@@ -54,16 +54,6 @@ class copyrightTextBase implements copyrightTextInterface
         $this->copyrightPreManifest = self::COPYRIGHT_PRE_MANIFEST_FILE;
     }
 
-    public function setActCopyright2Today(): void
-    {
-        // $date_format        = 'Ymd';
-        $date_format = 'Y';
-        $yearToday   = date($date_format);
-
-        $this->actCopyrightDate = $yearToday;
-
-    }
-
     public function scan4CopyrightInLine(string $line): array
     {
         // ToDo: try, catch
@@ -72,8 +62,8 @@ class copyrightTextBase implements copyrightTextInterface
 
         $this->init();
 
-        //  **   @copyright  2008 - 2025  JoomGallery::ProjectTeam
-        $idx = stripos($line, '@copyright');
+        //   * @copyright (c)  2020-2022 RSGallery2 Team
+        $idx = stripos($line, '(c)');
         if ($idx !== false)
         {
             //$valuePart = trim(substr($line, $idx));
@@ -88,33 +78,32 @@ class copyrightTextBase implements copyrightTextInterface
 
                 // author from line is last part
                 $pieces = explode($this->actCopyrightDate, $line);
-
-                // New keep default post author
-                // Old extract and use again. See following lines
-                //$count = count($pieces);
-                //if ($count > 0) {
-                //
-                //    $outer = trim($pieces[$count-1]);
-                //    $postCopyrightAuthor = trim(substr($outer, 0, strrpos($outer, ' ')));
-                //
-                //    // if found
-                //    if ($postCopyrightAuthor != '')
-                //    {
-                //        $this->postCopyrightAuthor = $postCopyrightAuthor;
-                //    }
-                //}
+                $count  = count($pieces);
+                if ($count > 0)
+                {
+                    $this->postCopyrightAuthor = trim($pieces[$count - 1]);
+                }
 
             }
         }
         else
         {
-
             print ('!!! Unexpected copyright line: "' . $line . '" !!!');
             throw new \Exception('!!! Unexpected copyright line: "' . $line . '" !!!');
         }
 
         return [$this->sinceCopyrightDate, $this->actCopyrightDate];
         // return [$this->actCopyrightDate, $this->sinceCopyrightDate];
+    }
+
+    public function setActCopyright2Today(): void
+    {
+        // $date_format        = 'Ymd';
+        $date_format = 'Y';
+        $yearToday   = date($date_format);
+
+        $this->actCopyrightDate = $yearToday;
+
     }
 
     public function setSinceCopyright2Today(): void

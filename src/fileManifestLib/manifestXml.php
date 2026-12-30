@@ -175,12 +175,23 @@ class manifestXml
         {
 
             $domxml                     = new DOMDocument('1.0');
-            $domxml->preserveWhiteSpace = true;
+            //$domxml->preserveWhiteSpace = true;
+            $domxml->preserveWhiteSpace = false;
             $domxml->formatOutput       = true;
             /* @var $xml SimpleXMLElement */
-            $testXml = $this->manifestXml->asXML();
+            // $testXml = $this->manifestXml->asXML($prjXmlPathFilename . '.xml');
             $domxml->loadXML($this->manifestXml->asXML());
             $domxml->save($prjXmlPathFilename);
+
+// <?php
+//
+//$doc = new DOMDocument();
+//$doc->preserveWhiteSpace = false;
+//$doc->formatOutput = true;
+//$doc->load('my.xml');
+//
+//print $doc->saveXML();
+
 
             $this->isXmlChanged = false;
         }

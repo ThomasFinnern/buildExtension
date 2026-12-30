@@ -13,6 +13,7 @@ namespace Finnern\BuildExtension\src\codeByCaller\fileManifestLib;
  */
 class copyrightText_L4d extends copyrightTextBase implements copyrightTextInterface
 {
+    // <copyright>(c) 2005-2024 RSGallery2 Team</copyright>
 
     const COPYRIGHT_PRE_MANIFEST_FILE = "(c)";
     const COPYRIGHT_PRE_PHP_FILE = "copyright  (c)";
@@ -58,49 +59,6 @@ class copyrightText_L4d extends copyrightTextBase implements copyrightTextInterf
 
         $this->copyrightPrePhp      = self::COPYRIGHT_PRE_PHP_FILE;
         $this->copyrightPreManifest = self::COPYRIGHT_PRE_MANIFEST_FILE;
-    }
-
-    public function scan4CopyrightInLine(string $line): array
-    {
-        // ToDo: try, catch
-
-        // fall back, preset result
-
-        $this->init();
-
-        //   * @copyright (c)  2020-2022 RSGallery2 Team
-        $idx = stripos($line, '(c)');
-        if ($idx !== false)
-        {
-            //$valuePart = trim(substr($line, $idx));
-            // preg_match_all('/\d+/', $valuePart, $matches);
-            preg_match_all('/\d+/', $line, $matches);
-
-            $finds = $matches [0];
-            if (count($finds) > 1)
-            {
-                $this->sinceCopyrightDate = $finds[0];
-                $this->actCopyrightDate   = $finds[1];
-
-                // author from line is last part
-                $pieces = explode($this->actCopyrightDate, $line);
-                $count  = count($pieces);
-                if ($count > 0)
-                {
-                    $this->postCopyrightAuthor = trim($pieces[$count - 1]);
-                }
-
-            }
-        }
-        else
-        {
-
-            print ('!!! Unexpected copyright line: "' . $line . '" !!!');
-            throw new \Exception('!!! Unexpected copyright line: "' . $line . '" !!!');
-        }
-
-        return [$this->sinceCopyrightDate, $this->actCopyrightDate];
-        // return [$this->actCopyrightDate, $this->sinceCopyrightDate];
     }
 
 

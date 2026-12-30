@@ -3,11 +3,11 @@
 namespace Finnern\BuildExtension\src\fileHeaderLib;
 
 // use \DateTime;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\options;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\options;
+use Finnern\tasksLib\src\tasksLib\task;
 
 //use Finnern\BuildExtension\src\fileHeaderLib\fileHeaderByFileData;
 
@@ -15,7 +15,7 @@ use Finnern\BuildExtension\src\tasksLib\task;
 Class updateAll_fileHeaders
 ================================================================================*/
 
-class updateAll_fileHeaders extends baseExecuteTasks implements executeTasksInterface
+class updateAll_fileHeaders extends baseBuildTasks implements executeTasksInterface
 {
     //--- use file header for task ----------------------
 

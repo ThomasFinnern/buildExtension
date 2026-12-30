@@ -5,9 +5,9 @@ namespace Finnern\BuildExtension\src;
 use Finnern\BuildExtension\src\fileManifestLib\extensionsByManifest;
 use Finnern\BuildExtension\src\fileManifestLib\filesByManifest;
 use Finnern\BuildExtension\src\fileManifestLib\manifestFile;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use ZipArchive;
@@ -26,7 +26,7 @@ $HELP_MSG = <<<EOT
 Class buildExtension
 ================================================================================*/
 
-class buildExtension extends baseExecuteTasks implements executeTasksInterface
+class buildExtension extends baseBuildTasks implements executeTasksInterface
 {
     private string $buildDir = '';
 

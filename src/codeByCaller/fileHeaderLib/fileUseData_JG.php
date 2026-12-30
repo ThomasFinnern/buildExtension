@@ -9,7 +9,7 @@ Class fileUseData_JG
 /**
  * Keeps all lines of a PHP files as preLines,useLines and postLines
  * The “Use” lines are as in the following line
- *    use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
+ *    use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
  *
  * Does prepend backslash like "use \Joomla\CMS\Language\Text;"
  *

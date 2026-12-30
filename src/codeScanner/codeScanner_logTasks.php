@@ -2,10 +2,10 @@
 
 namespace Finnern\BuildExtension\src\codeScanner;
 
-use Finnern\BuildExtension\src\fileNamesLib\fileNamesList;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
-use Finnern\BuildExtension\src\tasksLib\tasks;
+use Finnern\tasksLib\src\fileNamesLib\fileNamesList;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\tasks;
 
 $HELP_MSG = <<<EOT
     >>>
@@ -22,7 +22,7 @@ $HELP_MSG = <<<EOT
 Class codeScanner_log
 ================================================================================*/
 
-class codeScanner_logTasks // extends baseExecuteTasks
+class codeScanner_logTasks // extends baseBuildTasks
     // implements executeTasksInterface
 {
 

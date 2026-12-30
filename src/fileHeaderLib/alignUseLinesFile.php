@@ -4,8 +4,8 @@ namespace Finnern\BuildExtension\src\fileHeaderLib;
 
 use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileUseDataBase;
 use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileUseDataFactory;
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\task;
 
 /*================================================================================
 Class alignUseLines

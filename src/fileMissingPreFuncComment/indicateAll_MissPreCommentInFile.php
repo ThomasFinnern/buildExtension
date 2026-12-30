@@ -2,8 +2,8 @@
 
 namespace Finnern\BuildExtension\src\fileMissingPreFuncComment;
 
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\task;
 
 /*================================================================================
 Class exchangeSinceLinesFile

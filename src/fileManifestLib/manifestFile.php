@@ -4,10 +4,10 @@ namespace Finnern\BuildExtension\src\fileManifestLib;
 
 use Finnern\BuildExtension\src\codeByCaller\fileManifestLib\copyrightTextBase;
 use Finnern\BuildExtension\src\semVersionLib\semVersionId;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\task;
 
 /*================================================================================
 Class manifestFile
@@ -62,7 +62,7 @@ Class manifestFile
 
 // ToDo: !!! read xml instead of lines !!!
 // ToDo: include version class handling better into manifest
-class manifestFile extends baseExecuteTasks implements executeTasksInterface
+class manifestFile extends baseBuildTasks implements executeTasksInterface
 {
     // internal
     public string $manifestPathFileName = '';

@@ -3,16 +3,16 @@
 namespace Finnern\BuildExtension\src\fileManifestLib;
 
 use Finnern\BuildExtension\src\semVersionLib\semVersionId;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
 
 
 /*================================================================================
 Class increaseVersionId
 ================================================================================*/
 
-class increaseVersionId extends baseExecuteTasks implements executeTasksInterface
+class increaseVersionId extends baseBuildTasks implements executeTasksInterface
 {
     // internal
     private string $componentVersion = '';

@@ -2,7 +2,7 @@
 
 Tasks are defined by options and may call subtasks
 
-Several classes support the base data highway. Code see folder src\tasksLib
+Several classes support the base data highway. Code see shared library `..\tasksLib` (folder src\tasksLib)
 
 ## Classes using task system:
 

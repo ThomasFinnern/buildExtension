@@ -4,8 +4,8 @@ namespace Finnern\BuildExtension\src\fileEncloseJexec;
 
 require_once '../autoload/autoload.php';
 
-use Finnern\BuildExtension\src\tasksLib\commandLineLib;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\commandLineLib;
+use Finnern\tasksLib\src\tasksLib\task;
 
 
 $HELP_MSG = <<<EOT

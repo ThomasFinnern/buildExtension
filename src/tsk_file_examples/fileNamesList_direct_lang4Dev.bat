@@ -55,7 +55,7 @@ set OptionFile=
 ECHO ----------------------------------------------
 ECHO.
 
-pushd  ..\fileNamesLib
+pushd  ..\fileHeaderLib
 REM pushd  ..\
 ECHO Path: %cd% 
 
@@ -63,8 +63,8 @@ REM echo --- "%ExePath%php.exe" fileNamesListCmd.php %CmdArgs% %*
 REM "%ExePath%php.exe" fileNamesListCmd.php %CmdArgs% %*
 REM echo --- "%ExePath%php.exe" fileNamesListCmd.php -t '/callerProjectId=RSG2 /srcRoot="../../../LangMan4Dev" /includeExt = "php" /isWriteListToFile /listFileName="../../testData/FoundFileNamesList.txt"'
 REM "%ExePath%php.exe" fileNamesListCmd.php -t '/callerProjectId=RSG2 /srcRoot="../../../LangMan4Dev" /includeExt = "php" /isWriteListToFile /listFileName="../../testData/FoundFileNamesList.txt" '
-echo --- "%ExePath%php.exe" fileNamesListCmd.php -t "task:alignAll_use_Lines /callerProjectId=RSG2 /srcRoot='../../../LangMan4Dev' /includeExt='php' /isWriteListToFile /listFileName='../../testData/FoundFileNamesList.txt'"
-"%ExePath%php.exe" fileNamesListCmd.php -t "task:alignAll_use_Lines /callerProjectId=RSG2 /srcRoot='../../../LangMan4Dev' /includeExt='php' /isWriteListToFile /listFileName='../../testData/FoundFileNamesList.txt'"
+echo --- "%ExePath%php.exe" ..\..\..\tasksLib\src\fileNamesLib\fileNamesListCmd.php -t "task:alignAll_use_Lines /callerProjectId=RSG2 /srcRoot='../../../LangMan4Dev' /includeExt='php' /isWriteListToFile /listFileName='../../testData/FoundFileNamesList.txt'"
+"%ExePath%php.exe" ..\..\..\tasksLib\src\fileNamesLib\fileNamesListCmd.php -t "task:alignAll_use_Lines /callerProjectId=RSG2 /srcRoot='../../../LangMan4Dev' /includeExt='php' /isWriteListToFile /listFileName='../../testData/FoundFileNamesList.txt'"
 
 popd
 

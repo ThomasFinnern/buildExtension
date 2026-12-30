@@ -2,7 +2,7 @@
 
 namespace Finnern\BuildExtension\src\semVersionLib;
 
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\option;
 
 
 /**

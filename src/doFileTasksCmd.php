@@ -4,8 +4,8 @@ namespace Finnern\BuildExtension\src;
 
 require_once 'autoload/autoload.php';
 
-use Finnern\BuildExtension\src\tasksLib\commandLineLib;
-use Finnern\BuildExtension\src\tasksLib\tasks;
+use Finnern\tasksLib\src\tasksLib\commandLineLib;
+use Finnern\tasksLib\src\tasksLib\tasks;
 
 $HELP_MSG = <<<EOT
     >>>

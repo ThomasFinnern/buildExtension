@@ -2,19 +2,19 @@
 
 namespace Finnern\BuildExtension\src\fileManifestLib;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
 
-// use Finnern\BuildExtension\src\fileNamesLib\fileNamesList;
+// use Finnern\tasksLib\src\fileNamesLib\fileNamesList;
 
-//use Finnern\BuildExtension\src\tasksLib\commandLineLib;
+//use Finnern\tasksLib\src\tasksLib\commandLineLib;
 
 /*================================================================================
 Class forceVersionId
 ================================================================================*/
 
-class forceVersionId extends baseExecuteTasks implements executeTasksInterface
+class forceVersionId extends baseBuildTasks implements executeTasksInterface
 {
     // internal
     private string $componentVersion = '';

@@ -6,16 +6,16 @@ require_once '../autoload/autoload.php';
 
 
 // use \DateTime;
-use Finnern\BuildExtension\src\fileNamesLib\fileNamesList;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\fileNamesLib\fileNamesList;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
 
 /*================================================================================
 Class clean4GitCheckin
 ================================================================================*/
 
-class clean4GitCheckin extends baseExecuteTasks implements executeTasksInterface
+class clean4GitCheckin extends baseBuildTasks implements executeTasksInterface
 {
 
     /*--------------------------------------------------------------------

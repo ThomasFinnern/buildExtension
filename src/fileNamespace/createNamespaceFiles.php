@@ -2,9 +2,9 @@
 
 namespace Finnern\BuildExtension\src\fileNamespace;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
 
 /*================================================================================
 Class createNamespaceFiles
@@ -13,7 +13,7 @@ Class createNamespaceFiles
 // ToDo: Force extension lang id ==> COM_RSGALLLERY2___ as start
 // /isForceExtensionId="..."
 
-class createNamespaceFiles extends baseExecuteTasks implements executeTasksInterface
+class createNamespaceFiles extends baseBuildTasks implements executeTasksInterface
 {
     //--- use file lines for task ----------------------
 

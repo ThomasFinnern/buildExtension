@@ -2,15 +2,15 @@
 
 namespace Finnern\BuildExtension\src\fileHeaderLib;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
 
 /*================================================================================
 Class alignAll_use_Lines
 ================================================================================*/
 
-class alignAll_use_Lines extends baseExecuteTasks implements executeTasksInterface
+class alignAll_use_Lines extends baseBuildTasks implements executeTasksInterface
 {
     //--- use file lines for task ----------------------
 

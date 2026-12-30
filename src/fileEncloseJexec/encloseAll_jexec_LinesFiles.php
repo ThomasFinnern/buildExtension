@@ -2,15 +2,15 @@
 
 namespace Finnern\BuildExtension\src\fileEncloseJexec;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
 
 /*================================================================================
 Class encloseAll_jexec_LinesFiles
 ================================================================================*/
 
-class encloseAll_jexec_LinesFiles extends baseExecuteTasks implements executeTasksInterface
+class encloseAll_jexec_LinesFiles extends baseBuildTasks implements executeTasksInterface
 {
     //--- use file lines for task ----------------------
 

@@ -2,9 +2,9 @@
 
 namespace Finnern\BuildExtension\src\fileManifestLib;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
 use SimpleXMLElement;
 
 //use Finnern\BuildExtension\src\semVersionLib\semVersionId;
@@ -101,7 +101,7 @@ Class filesByManifest
 
 // ToDo: !!! read xml instead of lines !!!
 // ToDo: include version class handling better into manifest
-class filesByManifest extends baseExecuteTasks implements executeTasksInterface
+class filesByManifest extends baseBuildTasks implements executeTasksInterface
 {
     public string $manifestPathFileName = '';
 

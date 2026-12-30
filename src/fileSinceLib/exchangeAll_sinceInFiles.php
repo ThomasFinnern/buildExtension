@@ -2,15 +2,15 @@
 
 namespace Finnern\BuildExtension\src\fileSinceLib;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
 
 /*================================================================================
 Class exchangeAll_actCopyrightYear
 ================================================================================*/
 
-class exchangeAll_sinceInFiles extends baseExecuteTasks implements executeTasksInterface
+class exchangeAll_sinceInFiles extends baseBuildTasks implements executeTasksInterface
 {
     //--- use file lines for task ----------------------
 

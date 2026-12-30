@@ -4,16 +4,16 @@
 // git log --format="format:%ci" --reverse config.xml
 namespace Finnern\BuildExtension\src\fileHeaderLib;
 
-use Finnern\BuildExtension\src\fileNamesLib\fileNamesList;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\fileNamesLib\fileNamesList;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
 
 /*================================================================================
 Class exchangeAll_sinceCopyrightYear
 ================================================================================*/
 
-class exchangeAll_sinceCopyrightYearLines extends baseExecuteTasks implements executeTasksInterface
+class exchangeAll_sinceCopyrightYearLines extends baseBuildTasks implements executeTasksInterface
 {
     public string $yearText = "";
 

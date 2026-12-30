@@ -2,8 +2,8 @@
 
 namespace Finnern\BuildExtension\src\fileNoDocInPreComment;
 
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\task;
 
 //use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileSinceDataFactory;
 //use Finnern\BuildExtension\src\codeByCaller\fileSinceLib\fileSinceDataBase;

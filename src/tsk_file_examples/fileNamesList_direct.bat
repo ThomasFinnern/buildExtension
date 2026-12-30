@@ -32,12 +32,12 @@ set OptionFile=
 ECHO ----------------------------------------------
 ECHO.
 
-pushd  ..\fileNamesLib
+pushd  ..\fileHeaderLib
 REM pushd  ..\
 ECHO Path: %cd% 
 
-echo --- "%ExePath%php.exe" fileNamesListCmd.php -f ..\tsk_file_examples/fileNamesList_direct.tsk %1
-"%ExePath%php.exe" fileNamesListCmd.php -f ..\tsk_file_examples/fileNamesList_direct.tsk %1
+echo --- "%ExePath%php.exe" ..\..\..\tasksLib\src\fileNamesLib\fileNamesListCmd.php -f ..\tsk_file_examples/fileNamesList_direct.tsk %1
+"%ExePath%php.exe" ..\..\..\tasksLib\src\fileNamesLib\fileNamesListCmd.php -f ..\tsk_file_examples/fileNamesList_direct.tsk %1
 
 popd
 

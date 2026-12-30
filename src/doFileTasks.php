@@ -16,13 +16,13 @@ use Finnern\BuildExtension\src\fileHeaderLib\forceCreationDate;
 use Finnern\BuildExtension\src\fileHeaderLib\updateAll_fileHeaders;
 use Finnern\BuildExtension\src\fileIniLanguage\formatAll_ini_LinesFiles;
 use Finnern\BuildExtension\src\fileMissingPreFuncComment\indicateAll_MissPreCommentInFiles;
-use Finnern\BuildExtension\src\fileNamesLib\fileNamesList;
+use Finnern\tasksLib\src\fileNamesLib\fileNamesList;
 use Finnern\BuildExtension\src\fileNamespace\createNamespaceFiles;
 use Finnern\BuildExtension\src\fileNoDocInPreComment\indicateAll_NoDocInPreCommentInFiles;
 use Finnern\BuildExtension\src\fileSinceLib\exchangeAll_sinceInFiles;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\task;
-use Finnern\BuildExtension\src\tasksLib\tasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\tasks;
 
 $HELP_MSG = <<<EOT
     >>>

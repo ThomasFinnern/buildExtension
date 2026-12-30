@@ -115,7 +115,8 @@ The name can be chosen freely and is just a reminder of the intention of the fil
 
 ### Tasks base code
 
-Code in folder tasksLib handles complete tasks and option interpretation into objects
+The shared library [tasksLib](https://github.com/ThomasFinnern/tasksLib) handles complete tasks and option interpretation into objects.
+It must be checked out in the folder `tasksLib` beside this project.
 
 ### *lib folders
 

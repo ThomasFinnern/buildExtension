@@ -6,7 +6,7 @@ regression for semVersionId class
 
 namespace Finnern\BuildExtension\src\semVersionLib;
 
-use Finnern\BuildExtension\src\tasksLib\options;
+use Finnern\tasksLib\src\tasksLib\options;
 
 require_once '../autoload/autoload.php';
 

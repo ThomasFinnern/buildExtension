@@ -4,8 +4,8 @@ namespace Finnern\BuildExtension\src\fileSinceLib;
 
 use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileSinceDataFactory;
 use Finnern\BuildExtension\src\codeByCaller\fileSinceLib\fileSinceDataBase;
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\task;
 
 /*================================================================================
 Class exchangeSinceLinesFile

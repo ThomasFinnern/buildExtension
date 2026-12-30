@@ -59,9 +59,9 @@ Header and cleanup tasks (`updateAll_fileHeaders.tsk` ...) are in the folder `.c
 ## Architecture
 
 - **`src/buildExtension.php`** builds by `/type`: `buildComponent()`, `buildModule()`, `buildPlugin()`, `buildPackage()`. Steps for a component: update the manifest, copy the files named in the manifest to `<buildDir>/tmp` (deleted before and after), zip as `<name>[.<prefixZipName>].<version>_<date>.zip`.
-- **Options are passed down a chain** until one class accepts them: `fileNamesList` (`srcRoot`, `includeExt`, `isNoRecursion` ...) -> `baseExecuteTasks` (`callerProjectId`) -> `manifestFile` -> `semVersionId` (version) -> `/mani:...` options -> `buildExtension` itself. A new option belongs in the class that uses it. Unknown options only print a message.
+- **Options are passed down a chain** until one class accepts them: `fileNamesList` (`srcRoot`, `includeExt`, `isNoRecursion` ...) -> `baseBuildTasks` (`callerProjectId`) -> `manifestFile` -> `semVersionId` (version) -> `/mani:...` options -> `buildExtension` itself. A new option belongs in the class that uses it. Unknown options only print a message.
 - **`src/doFileTasks.php`** maps task names to classes in a `switch`. File list tasks (`createFileNamesList`, `add2FilenamesList`, `clearFilenamesList`) collect files. `task:execute` calls `execute()` of the previous task again and is meant to use the collected list, but `assignFilesNames()` does not take the names over (known bug).
-- **File tasks** consist of a class for many files (`updateAll_fileHeaders`), derived from `baseExecuteTasks`, and one for a single file (`fileHeaderByFileData`).
+- **File tasks** consist of a class for many files (`updateAll_fileHeaders`), derived from `baseBuildTasks`, and one for a single file (`fileHeaderByFileData`).
 - **`src/codeByCaller`** holds the differences between the projects (header, copyright, `@since` and `use` format). Factories select the class by `/callerProjectId`: `RSG2`, `JG` or `L4D`. The default is `rsg2`.
 - Autoloading: `Finnern\BuildExtension\src\<folder>\<class>` maps to `src/<folder>/<class>.php`. File name and class name must match.
 
@@ -78,12 +78,14 @@ Header and cleanup tasks (`updateAll_fileHeaders.tsk` ...) are in the folder `.c
   - Bug: `creationDate`, `authorEmail` and `authorUrl` do not change the existing element but add a second one in lower case (`<creationdate>`), because `assignOption()` converts the name with `strtolower()`.
   - To decide: `componentName`, `element` and `type` add new elements to the manifest. Are they needed?
 - **Reevaluate `/extension=...`:** it is used in older `*.tsk` files and debug lines, but `buildExtension` does not support it and prints an error message. Decide whether it gets a function again or is removed there.
-- **Shared library `tasksLib`:** see next section.
+- **Bugs found while testing (2026-12-30):** tasks `clean4gitcheckin` (namespace `cleanUpLib` instead of `fileCleanUpLib`) and `exchangeAll_packages` (file is named `exchangeAll_packageLines.php`) stop with "class not found", `forceCreationDate` stops as `$name` is not initialized.
 
-## Shared library `tasksLib` (roadmap)
+## Shared library `tasksLib`
 
-`src/tasksLib` and `src/fileNamesLib` will be replaced by the shared library in the sibling repository `..\tasksLib` (namespace `Finnern\tasksLib\src`, see its README). Until then make changes there first and repeat them here and in `..\apiByCurlHtml`, only the namespace may differ.
+Tasks, options, `baseExecuteTasks` and the file name classes come from the sibling repository `..\tasksLib` (`src/tasksLib`, `src/fileNamesLib`, namespace `Finnern\tasksLib\src`). `src/autoload/autoload.php` loads it from the folder beside this project.
 
-Differences that matter for the change: `callerProjectId` and `assignBaseOption()` in `baseExecuteTasks` are project specific and have to move to an own derived class. `baseExecuteTasks` must not extend `task`, because `forceCreationDate` and `increaseVersionId` have a private `$name`.
-
-Known bugs are listed in the README of `..\tasksLib`.
+- Task classes derive from `buildTasksLib/baseBuildTasks`, not directly from `baseExecuteTasks`: it adds `callerProjectId` and `assignBaseOption()`.
+- The library is used directly from its working folder: a change there affects this project, apiByCurlHtml and maintainWebsite at once. Run `php ..\tasksLib\src\tasksLib_regressionTests\tasksLib_tests.php` after each change.
+- Do not add project-specific code to the library.
+- `baseExecuteTasks` must not extend `task`, because `forceCreationDate` and `increaseVersionId` have a private `$name`.
+- Known bugs of the library are listed in its README.

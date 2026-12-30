@@ -5,9 +5,9 @@ namespace Finnern\BuildExtension\src\fileHeaderLib;
 
 use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileHeaderDataBase;
 use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileHeaderDataFactory;
-use Finnern\BuildExtension\src\tasksLib\option;
-use Finnern\BuildExtension\src\tasksLib\options;
-use Finnern\BuildExtension\src\tasksLib\task;
+use Finnern\tasksLib\src\tasksLib\option;
+use Finnern\tasksLib\src\tasksLib\options;
+use Finnern\tasksLib\src\tasksLib\task;
 
 //use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileHeaderData;
 //use Finnern\BuildExtension\src\codeByCaller\fileManifestLib\copyrightTextFactory;

@@ -11,7 +11,7 @@ Class fileHeader data
 /**
  * Keeps all lines of a PHP files as preLines,useLines and postLines
  * The “Use” lines are as in the following line
- *    use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
+ *    use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
  *
  * !!! comments above use line will be ignored and deleted
  */

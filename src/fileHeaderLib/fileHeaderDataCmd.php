@@ -5,7 +5,7 @@ namespace Finnern\BuildExtension\src\fileHeaderLib;
 require_once '../autoload/autoload.php';
 
 use Finnern\BuildExtension\src\codeByCaller\fileHeaderLib\fileHeaderData;
-use Finnern\BuildExtension\src\tasksLib\commandLineLib;
+use Finnern\tasksLib\src\tasksLib\commandLineLib;
 
 
 $HELP_MSG = <<<EOT

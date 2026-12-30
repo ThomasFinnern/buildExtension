@@ -2,10 +2,10 @@
 
 namespace Finnern\BuildExtension\src\codeScanner;
 
-use Finnern\BuildExtension\src\fileNamesLib\fileNamesList;
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\tasksLib\src\fileNamesLib\fileNamesList;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
 
 /**
  * Scans code given line by line.
@@ -23,7 +23,7 @@ use Finnern\BuildExtension\src\tasksLib\option;
  *
  *
  */
-class codeScanner_logComment extends baseExecuteTasks implements executeTasksInterface
+class codeScanner_logComment extends baseBuildTasks implements executeTasksInterface
 {
 
     private bool $isDummy;

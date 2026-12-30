@@ -2,9 +2,9 @@
 
 namespace Finnern\BuildExtension\src\fileIniLanguage;
 
-use Finnern\BuildExtension\src\tasksLib\baseExecuteTasks;
-use Finnern\BuildExtension\src\tasksLib\executeTasksInterface;
-use Finnern\BuildExtension\src\tasksLib\option;
+use Finnern\BuildExtension\src\buildTasksLib\baseBuildTasks;
+use Finnern\tasksLib\src\tasksLib\executeTasksInterface;
+use Finnern\tasksLib\src\tasksLib\option;
 
 /*================================================================================
 Class formatAll_ini_LinesFiles
@@ -13,7 +13,7 @@ Class formatAll_ini_LinesFiles
 // ToDo: Force extension lang id ==> COM_RSGALLLERY2___ as start
 // /isForceExtensionId="..."
 
-class formatAll_ini_LinesFiles extends baseExecuteTasks implements executeTasksInterface
+class formatAll_ini_LinesFiles extends baseBuildTasks implements executeTasksInterface
 {
     //--- use file lines for task ----------------------
 
